@@ -3,31 +3,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
-import { ArrowRight, Menu, X, Rocket } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { BrandLogoFull } from '@/components/brand-logo';
 import { brand } from '@/lib/brand';
-
-const LAUNCH_DATE = new Date('2026-05-05T00:00:00Z');
-function getCountdown() {
-  const diff = Math.max(LAUNCH_DATE.getTime() - Date.now(), 0);
-  return {
-    d: Math.floor(diff / (1000 * 60 * 60 * 24)),
-    h: Math.floor((diff / (1000 * 60 * 60)) % 24),
-    m: Math.floor((diff / (1000 * 60)) % 60),
-    s: Math.floor((diff / 1000) % 60),
-  };
-}
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [visible, setVisible] = useState(true);
   const lastScrollY = useRef(0);
-  const [countdown, setCountdown] = useState(getCountdown());
-
-  useEffect(() => {
-    const id = setInterval(() => setCountdown(getCountdown()), 1000);
-    return () => clearInterval(id);
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -55,40 +38,6 @@ export function Navbar() {
       animate={{ y: visible ? 0 : -130, opacity: visible ? 1 : 0 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
     >
-      {/* ── Announcement bar ── */}
-      <div className="max-w-[1400px] mx-auto mb-2">
-        <div
-          className="flex items-center justify-center gap-2.5 px-4 py-1.5 rounded-xl backdrop-blur-md"
-          style={{
-            background: 'rgba(47,151,247,0.20)',
-            border: '1px solid rgba(47,151,247,0.20)',
-            boxShadow: '0 0 24px rgba(47,151,247,0.10)',
-            filter: 'blur(0.3)'
-          }}
-        >
-          <motion.span
-            animate={{ rotate: [0, 15, -10, 0] }}
-            transition={{ duration: 2, repeat: Infinity, repeatDelay: 4 }}
-          >
-            <Rocket className="w-3.5 h-3.5 text-brand flex-shrink-0" />
-          </motion.span>
-          <span className="text-[11px] text-white/55 font-medium">Launching in</span>
-          <span className="font-mono font-bold text-brand text-[12px] tracking-tight tabular-nums">
-            {String(countdown.d).padStart(2, '0')}d&nbsp;
-            {String(countdown.h).padStart(2, '0')}h&nbsp;
-            {String(countdown.m).padStart(2, '0')}m&nbsp;
-            {String(countdown.s).padStart(2, '0')}s
-          </span>
-          <span
-            className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold text-brand"
-            style={{ background: 'rgba(47,151,247,0.12)', border: '1px solid rgba(47,151,247,0.28)' }}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
-            Early Access
-          </span>
-        </div>
-      </div>
-
       <div className="max-w-[1400px] mx-auto">
         {/* Floating navbar card */}
         <div

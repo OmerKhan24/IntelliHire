@@ -6,7 +6,7 @@ import { Sparkles, Check, Send, Loader2, AlertCircle } from 'lucide-react';
 import { CpuArchitecture } from '@/components/ui/cpu-architecture';
 import { BackgroundPaths } from '@/components/ui/background-paths';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export function CTASection() {
   const [formData, setFormData] = useState({
@@ -24,6 +24,12 @@ export function CTASection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.full_name.trim() || !formData.work_email.trim() || !formData.company_name.trim() || !formData.phone.trim()) return;
+    // No server connected: open the visitor's email app with their details filled in
+    if (!API_URL) {
+      const body = `Name: ${formData.full_name}\nEmail: ${formData.work_email}\nCompany: ${formData.company_name}\nPhone: ${formData.phone}\nPlan: ${formData.selected_plan}`;
+      window.location.href = `mailto:intellihire@fast.edu.pk?subject=${encodeURIComponent('IntelliHire enquiry')}&body=${encodeURIComponent(body)}`;
+      return;
+    }
     setLoading(true);
     setError('');
     try {

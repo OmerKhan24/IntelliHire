@@ -234,7 +234,7 @@ export function TechStrip() {
             </p>
 
             {/* CTA — btn-primary class used across all sections */}
-            <a href="#" className="btn-primary px-7 py-2.5 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            <a href="#features" className="btn-primary px-7 py-2.5 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-90"
               style={{ background: '#2563eb', display: 'inline-block' }}>
               Learn More
             </a>

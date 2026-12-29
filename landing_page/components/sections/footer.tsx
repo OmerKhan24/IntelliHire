@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Linkedin, Github, Twitter, Mail, Send } from 'lucide-react';
+import { Github, Mail, Send } from 'lucide-react';
 import { BrandLogoFull } from '@/components/brand-logo';
 import { brand } from '@/lib/brand';
 
@@ -67,9 +67,7 @@ export function Footer() {
               <h4 className="text-sm font-medium text-white/85 mb-5">Connect</h4>
               <ul className="space-y-4">
                 {[
-                  { label: 'LinkedIn', href: '#', Icon: Linkedin },
-                  { label: 'GitHub', href: '#', Icon: Github },
-                  { label: 'Twitter / X', href: '#', Icon: Twitter },
+                  { label: 'GitHub', href: 'https://github.com/OmerKhan24/IntelliHire', Icon: Github },
                   { label: 'Email Us', href: 'mailto:intellihire@fast.edu.pk', Icon: Mail },
                 ].map(({ label, href, Icon }) => (
                   <li key={label}>
@@ -89,7 +87,7 @@ export function Footer() {
                 <p className="text-sm text-brand font-medium">You&apos;re on the list! 🎉</p>
               ) : (
                 <form
-                  onSubmit={(e) => { e.preventDefault(); if (email.trim()) setSubmitted(true); }}
+                  onSubmit={(e) => { e.preventDefault(); if (email.trim()) window.location.href = `mailto:intellihire@fast.edu.pk?subject=${encodeURIComponent('IntelliHire waitlist')}&body=${encodeURIComponent('Please add me: ' + email)}`; }}
                   className="flex gap-2"
                 >
                   <input

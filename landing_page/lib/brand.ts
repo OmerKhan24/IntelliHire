@@ -39,9 +39,10 @@ export const brand = {
 
   /** External / app links */
   links: {
-    app:      process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000',
-    login:    `${process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'}/login`,
-    register: `${process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'}/register`,
+    // Without the app's address (its server is offline) these lead to the contact form
+    app:      process.env.NEXT_PUBLIC_APP_URL ?? '#contact',
+    login:    process.env.NEXT_PUBLIC_APP_URL ? `${process.env.NEXT_PUBLIC_APP_URL}/login` : '#contact',
+    register: process.env.NEXT_PUBLIC_APP_URL ? `${process.env.NEXT_PUBLIC_APP_URL}/register` : '#contact',
     github:   'https://github.com',
     linkedin: 'https://linkedin.com',
     twitter:  'https://twitter.com',

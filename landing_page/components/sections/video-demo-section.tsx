@@ -100,7 +100,7 @@ export function VideoDemoSection() {
           {[
             { icon: Eye, label: 'YOLOv8 Proctoring', color: 'text-emerald-400' },
             { icon: Mic, label: 'Voice Analysis', color: 'text-blue-400' },
-            { icon: Brain, label: 'GPT-4o Scoring', color: 'text-purple-400' },
+            { icon: Brain, label: 'DeepSeek Scoring', color: 'text-purple-400' },
             { icon: Shield, label: 'Integrity Engine', color: 'text-cyan-400' },
             { icon: Zap, label: 'Real-time Reports', color: 'text-amber-400' },
           ].map(({ icon: Icon, label, color }) => (
@@ -274,7 +274,7 @@ export function VideoDemoSection() {
           transition={{ delay: 0.4 }}
           className="text-center text-xs text-white/50 mt-5 font-mono tracking-widest"
         >
-          Demo video coming soon · Product under active development
+          Demo video coming soon
         </motion.p>
       </div>
     </section>

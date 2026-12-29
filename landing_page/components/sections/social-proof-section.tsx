@@ -147,7 +147,7 @@ export function SocialProofSection() {
                 { text: 'Proposal Approved', done: true },
                 { text: 'Mid-Term Evaluation ✓', done: true },
                 { text: 'Final Defence ✓', done: true },
-                { text: 'Now: Building the Product', done: false },
+                { text: 'Working product built', done: true },
               ].map((item, i) => (
                 <div key={i} className="flex items-center justify-center gap-2">
                   <Check className={`w-3.5 h-3.5 flex-shrink-0 ${item.done ? 'text-emerald-400' : 'text-amber-400'}`} />

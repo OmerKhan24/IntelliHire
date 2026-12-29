@@ -8,7 +8,6 @@ import { FeaturesSection } from '@/components/sections/features-section';
 import { MockReportTeaser } from '@/components/sections/mock-report-teaser';
 import { VideoDemoSection } from '@/components/sections/video-demo-section';
 import { SocialProofSection } from '@/components/sections/social-proof-section';
-import { LaunchingSoon } from '@/components/sections/launching-soon';
 import { PricingSection } from '@/components/sections/pricing-section';
 import { FAQSection } from '@/components/sections/faq-section';
 import { CTASection } from '@/components/sections/cta-section';
@@ -28,7 +27,6 @@ export default function Page() {
       <MockReportTeaser />
       <VideoDemoSection />
       <SocialProofSection />
-      <LaunchingSoon />
       <PricingSection />
       <FAQSection />
       {/* Footer gap blends seamlessly with CTA section */}

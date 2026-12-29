@@ -444,7 +444,7 @@ export default function ReportPage() {
                     AI Assessment Narrative
                   </h2>
                   <span className="text-[10px] text-indigo-400/60 bg-indigo-500/10 px-2 py-0.5 rounded-full border border-indigo-500/15 ml-auto">
-                    GPT-4o · RAG-augmented
+                    DeepSeek · RAG-augmented
                   </span>
                 </div>
                 <div className="space-y-3 text-sm text-gray-300 leading-relaxed">

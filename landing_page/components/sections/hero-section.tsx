@@ -109,7 +109,7 @@ export function HeroSection() {
           FAST NUCES Karachi &middot; FYP 2025-26
           <span className="inline-flex items-center gap-1 ml-1 px-2 py-0.5 rounded-full bg-brand/15 border border-brand/30 text-[10px] font-semibold">
             <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
-            In Development
+            Completed
           </span>
         </motion.div>
 
@@ -155,7 +155,7 @@ export function HeroSection() {
           className="flex flex-wrap justify-center gap-4"
         >
           <a
-            href={`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/register`}
+            href={process.env.NEXT_PUBLIC_APP_URL ? `${process.env.NEXT_PUBLIC_APP_URL}/register` : '#contact'}
             className="group inline-flex items-center gap-2 px-9 py-4 text-white font-semibold rounded-xl text-sm btn-primary"
           >
             Get Started Free
@@ -181,7 +181,7 @@ export function HeroSection() {
         <div className="flex items-center justify-center gap-10 w-full max-w-xl pt-6 border-t border-slate-800/70">
           {[
             { value: '~85%', label: 'Less Screening Work' },
-            { value: 'FYP 2025-26', label: 'Active Development' },
+            { value: 'FYP 2025-26', label: 'Final Year Project' },
             { value: '0 hrs', label: 'Manual Work (Goal)' },
           ].map((s, i) => (
             <div key={i} className="text-center">
